@@ -1,0 +1,11 @@
+README.md
+cmd/server/main.go
+go.mod
+internal/handlers/ticket_handler.go
+internal/models/models.go
+internal/repository/ticket_repository.go
+internal/service/ticket_service.go
+project_structure.txt
+web/static/css/style.css
+web/static/js/app.js
+web/templates/index.html
