@@ -24,6 +24,30 @@ const MESSAGE_TEMPLATES = {
 Необходимо принять меры для предотвращения подобных ситуаций в будущем.
 С уважением,
 Техническая поддержка Kwaaka`,
+        multiple: `Добрый день! По итогам вчерашнего дня ({date} - {dayOfWeek}) обнаружено {totalErrors} неуспешных заказов с ошибкой "{failReason}", которые не были интегрированы в кассу.
+Точки:
+{restaurantsList}
+Просим проверить:
+
+Стабильность интернет-соединения
+Выполнить перезапуск кассы Simphony
+
+Необходимо принять меры для предотвращения подобных ситуаций в будущем.
+С уважением,
+Техническая поддержка Kwaaka`
+    },
+    'internet_pos': {
+        single: `Добрый день! По итогам вчерашнего дня ({date} - {dayOfWeek}) обнаружено {errorCount} неуспешных заказов, которые не были интегрированы в кассу из-за проблем с интернет-соединением/обменом с POS сервером/электроснабжением кассы.
+Точка: {restaurantName}
+Просим проверить:
+
+Стабильность интернет-соединения
+Состояние POS сервера и обмен данными
+Электроснабжение кассового оборудования
+
+Необходимо принять меры для предотвращения подобных ситуаций в будущем.
+С уважением,
+Техническая поддержка Kwaaka`,
         multiple: `Добрый день! По итогам вчерашнего дня ({date} - {dayOfWeek}) обнаружено {totalErrors} неуспешных заказов, которые не были интегрированы в кассу из-за проблем с интернет-соединением/обменом с POS сервером/электроснабжением кассы.
 Точки:
 {restaurantsList}
@@ -661,8 +685,12 @@ function getYesterdayInfo() {
 // Determine which template to use based on fail_reason
 function getTemplateType(failReason) {
     const lowerReason = failReason.toLowerCase();
-    if (lowerReason.includes('simphony') || lowerReason.includes('касса не доступна')) {
+    if (lowerReason.includes('simphony') || lowerReason.includes('касса не доступна') || lowerReason.includes('касса недоступна')) {
         return 'simphony';
+    }
+    // Ошибки интернета/POS/электроснабжения
+    if (lowerReason.includes('неполадкой интернета') || lowerReason.includes('pos сервер') || lowerReason.includes('электроснабжени') || lowerReason.includes('неуспешных в кассу заказов')) {
+        return 'internet_pos';
     }
     return 'default';
 }
